@@ -76,6 +76,7 @@ def script(): return FileResponse(ROOT/"app.js",media_type="application/javascri
 def health(): return {"status":"ok","service":"ZEHNEX CORE","version":"0.1.0"}
 @app.post("/api/auth/register")
 def register(data:Register):
+    if not SECRET: raise HTTPException(503,"Early access registration is temporarily closed until the server secret is configured.")
     email=str(data.email).lower()
     role="admin" if email in ADMIN_EMAILS else "user"
     try:
